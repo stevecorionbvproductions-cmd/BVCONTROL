@@ -1,0 +1,26 @@
+{
+  "name": "bv-controle-final-android",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Application Android Photo et PDF pour BV contrôle final",
+  "license": "MIT",
+  "scripts": {
+    "build:web": "esbuild src/main.js --bundle --platform=browser --format=iife --target=es2020 --minify --sourcemap --outfile=www/app.js",
+    "sync": "npm run build:web && npx cap sync android",
+    "open:android": "npx cap open android",
+    "apk:debug": "npm run sync && cd android && ./gradlew assembleDebug",
+    "apk:release": "npm run sync && cd android && ./gradlew assembleRelease",
+    "check": "node --check src/main.js && npm run build:web",
+    "verify": "npm run build:web && node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.4.1",
+    "@capacitor/core": "8.4.1",
+    "@capacitor/filesystem": "8.1.2",
+    "@capacitor/share": "8.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.4.1",
+    "esbuild": "0.25.5"
+  }
+}

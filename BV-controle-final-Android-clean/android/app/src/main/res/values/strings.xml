@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BV contrôle final</string>
+    <string name="title_activity_main">BV contrôle final</string>
+    <string name="package_name">fr.bvcontrolefinal.app</string>
+    <string name="custom_url_scheme">fr.bvcontrolefinal.app</string>
+</resources>

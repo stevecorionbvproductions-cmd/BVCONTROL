@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#5b4bdb">
+  <meta name="color-scheme" content="light">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>BV contrôle final</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">BV</div>
+    <div class="brand-copy">
+      <h1>BV contrôle final</h1>
+      <p>Photos et PDF, simplement.</p>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section id="homeView" class="view">
+      <div class="view-title">
+        <div><h2>Mes fichiers</h2><p>Tous les dossiers enregistrés sur ce téléphone.</p></div>
+      </div>
+      <button id="homeNewFileBtn" class="hero-new" type="button">
+        <span class="hero-icon">＋</span>
+        <span><strong>Nouveau fichier</strong><small>Commencer par prendre une photo</small></span>
+      </button>
+      <div id="libraryEmpty" class="empty-card">
+        <div class="empty-icon">📁</div>
+        <h3>Aucun fichier enregistré</h3>
+        <p>Créez un nouveau fichier puis prenez vos premières photos.</p>
+      </div>
+      <div id="folderGrid" class="folder-grid"></div>
+    </section>
+
+    <section id="editorView" class="view hidden">
+      <div class="view-title editor-heading">
+        <div><h2 id="editorTitle">Nouveau fichier</h2><p id="pageCount">0 photo</p></div>
+        <button id="clearBtn" class="text-button danger" type="button">Tout effacer</button>
+      </div>
+
+      <section class="capture-card">
+        <button id="openCameraBtn" class="primary-button" type="button"><span>●</span> Prendre des photos</button>
+        <label class="secondary-button" for="galleryInput">Ajouter depuis la galerie</label>
+        <input id="galleryInput" type="file" accept="image/*" multiple hidden>
+        <p>La caméra reste ouverte pour prendre autant de photos que nécessaire.</p>
+      </section>
+
+      <div id="emptyState" class="empty-card">
+        <div class="empty-icon">📷</div>
+        <h3>Aucune photo</h3>
+        <p>Ouvrez la caméra ou choisissez des photos dans la galerie.</p>
+      </div>
+
+      <section id="documentSection" class="hidden">
+        <div id="pageGrid" class="page-grid"></div>
+        <section class="export-card">
+          <label for="filename">Nom du PDF et du dossier</label>
+          <div class="filename-row">
+            <input id="filename" type="text" value="controle-final" maxlength="80" autocomplete="off">
+            <span>.pdf</span>
+          </div>
+          <div class="two-actions">
+            <button id="savePdfBtn" class="primary-button" type="button">Enregistrer le PDF</button>
+            <button id="sharePdfBtn" class="secondary-button" type="button">Partager le PDF</button>
+          </div>
+          <p class="privacy">Les photos restent stockées localement dans l’application.</p>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <button id="homeBtn" class="nav-button active" type="button"><span>⌂</span><small>Home</small></button>
+    <button id="newFileBtn" class="nav-button nav-primary" type="button"><span>＋</span><small>Nouveau fichier</small></button>
+  </nav>
+
+  <div id="cameraModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cameraTitle">
+    <div class="camera-layout">
+      <div class="overlay-head camera-head">
+        <div><h2 id="cameraTitle">Photo</h2><p>Enchaînez les prises, puis appuyez sur Terminer.</p></div>
+        <button id="closeCameraBtn" class="round-close" type="button" aria-label="Fermer">×</button>
+      </div>
+      <div id="cameraStage" class="camera-stage">
+        <video id="cameraVideo" autoplay muted playsinline></video>
+        <div id="cameraFlash" class="camera-flash"></div>
+        <div class="zoom-rail" aria-label="Contrôle du zoom">
+          <button id="zoomInBtn" type="button" aria-label="Zoomer">＋</button>
+          <input id="zoomSlider" type="range" min="1" max="4" step="0.05" value="1" orient="vertical" aria-label="Niveau de zoom">
+          <button id="zoomOutBtn" type="button" aria-label="Dézoomer">−</button>
+          <output id="zoomValue">1×</output>
+        </div>
+      </div>
+      <div class="camera-controls">
+        <button id="cancelCameraBtn" class="camera-side" type="button">Annuler</button>
+        <button id="captureBtn" class="capture-button" type="button" aria-label="Prendre la photo"><span></span></button>
+        <button id="doneCameraBtn" class="camera-side camera-done" type="button">Terminer</button>
+      </div>
+      <p id="cameraCounter" class="camera-counter">0 photo ajoutée</p>
+    </div>
+  </div>
+
+  <div id="folderModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="folderTitle">
+    <div class="sheet-panel">
+      <div class="overlay-head">
+        <div><h2 id="folderTitle">Fichier</h2><p id="folderMeta"></p></div>
+        <button id="closeFolderBtn" class="round-close" type="button" aria-label="Fermer">×</button>
+      </div>
+      <div id="folderPages" class="page-grid"></div>
+      <div class="folder-actions">
+        <button id="editFolderBtn" class="primary-button" type="button">Modifier ce fichier</button>
+        <button id="folderPdfBtn" class="secondary-button" type="button">Créer le PDF</button>
+        <button id="deleteFolderBtn" class="danger-button" type="button">Supprimer le fichier</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewerModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+    <div class="viewer-layout">
+      <div class="overlay-head viewer-head">
+        <div><h2 id="viewerTitle">Photo</h2><p id="viewerHelp">Pincez pour zoomer. Double-touchez pour recadrer.</p></div>
+        <button id="closeViewerBtn" class="round-close" type="button" aria-label="Fermer">×</button>
+      </div>
+      <div id="viewerStage" class="viewer-stage">
+        <img id="viewerImage" alt="Photo en plein écran">
+        <div id="cropLayer" class="crop-layer hidden">
+          <div id="cropRect" class="crop-rect">
+            <button class="crop-handle tl" data-corner="tl" type="button" aria-label="Coin supérieur gauche"></button>
+            <button class="crop-handle tr" data-corner="tr" type="button" aria-label="Coin supérieur droit"></button>
+            <button class="crop-handle br" data-corner="br" type="button" aria-label="Coin inférieur droit"></button>
+            <button class="crop-handle bl" data-corner="bl" type="button" aria-label="Coin inférieur gauche"></button>
+          </div>
+        </div>
+      </div>
+      <div id="viewerNormalActions" class="viewer-actions">
+        <button id="cropBtn" class="primary-button" type="button">Recadrer</button>
+      </div>
+      <div id="viewerCropActions" class="crop-actions hidden">
+        <button id="cancelCropBtn" class="secondary-button" type="button">Annuler</button>
+        <button id="replaceCropBtn" class="primary-button" type="button">Remplacer l’image actuelle</button>
+        <button id="addCropBtn" class="primary-button add-button" type="button">Ajouter après l’image actuelle</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="busy" class="busy hidden" role="status" aria-live="polite"><div class="spinner"></div><p>Traitement…</p></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

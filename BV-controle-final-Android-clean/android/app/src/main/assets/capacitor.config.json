@@ -1,0 +1,10 @@
+{
+	"appId": "fr.bvcontrolefinal.app",
+	"appName": "BV contrôle final",
+	"webDir": "www",
+	"android": {
+		"allowMixedContent": false,
+		"captureInput": true,
+		"webContentsDebuggingEnabled": false
+	}
+}

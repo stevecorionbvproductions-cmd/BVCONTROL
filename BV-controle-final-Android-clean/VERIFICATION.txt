@@ -1,0 +1,14 @@
+BV contrôle final — contrôles effectués
+
+- Projet recréé dans un nouveau dossier, sans reprise du fichier JavaScript monolithique.
+- Code divisé en modules : caméra, visionneuse, images, PDF, stockage, fonctions natives et état.
+- Aucune fonction Scan dans l’interface ou le code source.
+- 55 références d’éléments d’interface vérifiées automatiquement.
+- Bundle JavaScript produit sans erreur par esbuild.
+- Synchronisation Capacitor Android réussie.
+- Plugins Android détectés : Filesystem et Share.
+- Permission Android CAMERA présente.
+- Package Android : fr.bvcontrolefinal.app.
+- Recadrage : remplacement de l’image actuelle ou ajout juste après.
+
+La compilation APK n’a pas été exécutée dans cet environnement, car Gradle et le SDK Android ne peuvent pas y être téléchargés depuis leurs serveurs. Le projet contient cependant le wrapper Gradle et les commandes de compilation.

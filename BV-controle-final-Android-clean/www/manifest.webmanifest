@@ -1,0 +1,13 @@
+{
+  "name": "BV contrôle final",
+  "short_name": "BV Contrôle",
+  "description": "Prendre des photos, les organiser et créer un PDF unique.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f5fb",
+  "theme_color": "#5b4bdb",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
